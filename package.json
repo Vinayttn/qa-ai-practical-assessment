@@ -1,0 +1,28 @@
+{
+  "name": "qa-ai-practical-assessment",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:ui": "playwright test --project=chromium",
+    "test:api": "playwright test --project=api",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "prism:mock": "prism mock prism/openapi/openapi.json",
+    "prism:proxy": "prism proxy prism/openapi/openapi.json https://api.practicesoftwaretesting.com --errors"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@stoplight/prism-cli": "5.14.2",
+    "@types/node": "26.2.0",
+    "dotenv": "17.4.2",
+    "typescript": "7.0.2"
+  },
+  "overrides": {
+    "@stoplight/prism-core": "5.8.0",
+    "@stoplight/prism-http": "5.12.0",
+    "@stoplight/prism-http-server": "5.12.0"
+  }
+}

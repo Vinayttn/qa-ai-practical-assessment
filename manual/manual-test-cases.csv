@@ -1,0 +1,44 @@
+ID,Module,Scenario,Preconditions,Data,Steps,Expected Result,Priority,Type
+TC-001,Product Browse,Smoke - Guest can view homepage product catalog,Application is reachable; browser cookies are enabled,No login required,"1. Open https://practicesoftwaretesting.com/
+2. Wait for the homepage to finish loading
+3. Verify the product grid is visible
+4. Verify at least one product card displays a non-empty name and a numeric price","Homepage loads without an application error; the product grid contains at least one product card with a non-empty name and numeric price",P1,Smoke
+TC-002,Login,Smoke - Customer logs in with valid credentials,Application is reachable; seeded customer account is active,Email: customer@practicesoftwaretesting.com | Password: welcome01,"1. Open /auth/login
+2. Enter the valid email and password
+3. Submit the login form
+4. Open the account navigation","Login succeeds; authenticated account navigation is available; opening it does not return the user to the login page",P1,Smoke
+TC-003,Authentication / Registration,Regression - Invalid credentials and duplicate registration are rejected,Application is reachable; seeded customer exists; a disposable email can be created,Existing email: customer@practicesoftwaretesting.com | Wrong password: wrongpassword | New email: user+{timestamp}@test.example | Password: Test123! | Name: Test User | DOB: 1990-01-01 | Address: 1 Test Street | City: Test City | State: Test State | Country: India | Postal code: 400001 | Phone: 9999999999,"1. Submit the login form using the existing email and wrong password
+2. Verify the user is still logged out
+3. Register a customer using the unique new email and valid required profile data
+4. Log out if registration starts an authenticated session
+5. Submit the registration form again using the same email and valid required profile data","Step 1 is rejected with a visible invalid-credentials error and no authenticated session is created; the first registration succeeds; the repeated registration is rejected with a visible email-already-exists error and no second account is created",P1,Regression - Negative
+TC-004,Catalog / Product Details / Cart,Regression - Customer searches sorts and adds an in-stock product,Application is reachable; at least one in-stock product matches the search data,Search: Pliers | Sort: Price Low to High | Product: an in-stock result,"1. Search for Pliers
+2. Verify every displayed result matches the search term
+3. Sort results by Price Low to High
+4. Verify displayed prices are in non-decreasing order
+5. Open an in-stock result
+6. Verify its name price description image and stock state
+7. Add one unit to the cart and open /cart","Only matching products are shown after search; visible prices are sorted from low to high; the detail page shows non-empty name description and image plus the same price as the selected card; stock is available; the cart contains that product once with the same unit price and quantity 1",P1,Regression
+TC-005,Cart / Checkout,Regression - Cart totals update and empty cart cannot proceed to checkout,Application is reachable; cart contains one in-stock product with quantity 1,Initial quantity: 1 | Updated quantity: 2,"1. Record the product unit price and cart subtotal
+2. Increase quantity from 1 to 2
+3. Verify the line total and cart subtotal
+4. Refresh the page and verify quantity 2 persists
+5. Remove the product
+6. Attempt to proceed to checkout","Quantity becomes 2; line total equals unit price multiplied by 2; subtotal changes by one unit price when no other items are present; quantity 2 remains after refresh; removal leaves the cart empty; checkout cannot advance while the cart is empty",P1,Regression - Negative
+TC-006,Checkout / Invoice,Regression - Authenticated customer completes Cash on Delivery checkout and sees the order,Seeded customer account is active; account order history is reachable; a fresh cart contains one in-stock product,Email: customer@practicesoftwaretesting.com | Password: welcome01 | Address: 1 Test Street | City: Test City | State: Test State | Country: India | Postal code: 400001 | Payment: Cash on Delivery,"1. Log in using the seeded customer credentials
+2. Open the fresh cart and proceed to checkout
+3. Verify the Sign in stage recognizes the authenticated customer and proceed
+4. Enter all required billing fields using the supplied address
+5. Select Cash on Delivery
+6. Place the order once
+7. Open order history","Each checkout stage advances without validation errors; Cash on Delivery does not request card or bank details; placing the order succeeds once and displays an order confirmation; the new order appears in order history with the purchased item quantity and total matching checkout",P1,Regression
+TC-007,Checkout / Invoice,Regression - Guest completes Cash on Delivery checkout,User is logged out; guest checkout is enabled; a fresh cart contains one in-stock product,Email: guest.test+{timestamp}@example.com | First name: Test | Last name: Guest | Address: 1 Test Street | City: Test City | State: Test State | Country: India | Postal code: 400001 | Payment: Cash on Delivery,"1. While logged out open the fresh cart and proceed to checkout
+2. Select the guest checkout path
+3. Enter the supplied guest identity and all required billing fields
+4. Select Cash on Delivery
+5. Place the order once","Checkout accepts the unique guest identity without requiring account login; all stages advance without validation errors; Cash on Delivery does not request card or bank details; placing the order succeeds once and displays an order confirmation",P1,Regression
+TC-008,Product Restrictions,Edge - Stock and one-per-customer purchase restrictions are enforced,Application is reachable; Long Nose Pliers is out of stock; use a newly registered disposable customer with no Thor Hammer purchase history,Out-of-stock product: Long Nose Pliers | Limited product: Thor Hammer | Customer email: thor+{timestamp}@test.example | Payment: Cash on Delivery,"1. Open Long Nose Pliers and verify its stock state
+2. Try to add it to the cart and then inspect the cart
+3. Log in as the disposable customer
+4. Complete one Cash on Delivery order containing one Thor Hammer
+5. Start a fresh cart and attempt to complete a second order containing Thor Hammer with the same customer","Long Nose Pliers is marked unavailable and cannot be added; the cart contains no Long Nose Pliers line item; the first Thor Hammer order succeeds; the second purchase is rejected before order creation with a visible one-per-customer validation error; only one successful Thor Hammer order exists for the customer",P1,Edge
